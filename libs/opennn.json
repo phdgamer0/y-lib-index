@@ -1,0 +1,15 @@
+{
+  "name": "opennn",
+  "description": "Neural networks with OpenNN.",
+  "repo": "https://github.com/phdgamer0/y-lib-opennn",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "d2b84fb1d714568b96118558cbe0f162332f63f8",
+      "abi": [
+        1
+      ]
+    }
+  }
+}

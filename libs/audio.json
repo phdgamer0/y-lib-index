@@ -1,0 +1,15 @@
+{
+  "name": "audio",
+  "description": "Sound playback, mixing and recording.",
+  "repo": "https://github.com/phdgamer0/y-lib-audio",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "112a539b3ede06e6d4c2b72c0e8ac783c4ee595b",
+      "abi": [
+        1
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "tui",
+  "description": "Terminal user interfaces.",
+  "repo": "https://github.com/phdgamer0/y-lib-tui",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "2b12980c6298097fd32f382065a98aa83dd582c8",
+      "abi": [
+        1
+      ]
+    }
+  }
+}

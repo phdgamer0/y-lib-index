@@ -1,0 +1,15 @@
+{
+  "name": "httplib",
+  "description": "HTTP client and server, WebSockets and sockets (modules Http and Socket).",
+  "repo": "https://github.com/phdgamer0/y-lib-httplib",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "d4f62653d3cf3ffe68413fb79d56b28254e1bd3b",
+      "abi": [
+        1
+      ]
+    }
+  }
+}

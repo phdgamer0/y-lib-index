@@ -1,0 +1,12 @@
+name: validate
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: schema, reachable repository, tag, ylib.json at the tag
+        run: python3 tools/validate.py --network

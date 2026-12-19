@@ -1,0 +1,15 @@
+{
+  "name": "crypto",
+  "description": "Hashes, ciphers, keys and X.509 certificates.",
+  "repo": "https://github.com/phdgamer0/y-lib-cryppto",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "a253015c442cd1d402c40335e2ba08f11de18184",
+      "abi": [
+        1
+      ]
+    }
+  }
+}

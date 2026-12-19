@@ -1,0 +1,15 @@
+{
+  "name": "json",
+  "description": "JSON, CBOR, BSON and other binary formats.",
+  "repo": "https://github.com/phdgamer0/y-lib-json",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "17f2d67bd35f59773d97c611861d0b47776e1596",
+      "abi": [
+        1
+      ]
+    }
+  }
+}
