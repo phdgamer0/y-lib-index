@@ -10,6 +10,17 @@
       "abi": [
         1
       ]
+    },
+    "0.1.1": {
+      "tag": "v0.1.1",
+      "commit": "a28719750403eac3acb14ad2c8027dd9f6451aa2",
+      "abi": [
+        1
+      ]
     }
-  }
+  },
+  "modules": [
+    "Http",
+    "Socket"
+  ]
 }

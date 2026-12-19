@@ -13,7 +13,8 @@ import json, os, re, subprocess, sys, tempfile
 NAME = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
 SEMVER = re.compile(r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(-[0-9A-Za-z.-]+)?$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
-KEYS = {"name", "description", "repo", "kind", "versions"}
+KEYS = {"name", "description", "repo", "kind", "modules", "versions"}
+MODULE = re.compile(r"^[A-Za-z][A-Za-z0-9_]{0,63}$")
 VKEYS = {"tag", "commit", "abi"}
 
 
@@ -38,6 +39,9 @@ def check_schema(path, e, allow_local):
         errs.append(f"{base}: 'repo' must be an https:// git URL")
     if e.get("kind") not in ("cpp", "ymm"):
         errs.append(f"{base}: 'kind' must be \"cpp\" or \"ymm\"")
+    mods = e.get("modules")
+    if mods is not None and (not isinstance(mods, list) or not mods or not all(isinstance(m, str) and MODULE.match(m) for m in mods)):
+        errs.append(f"{base}: 'modules' must be a list of module names (the names after `import`)")
     vs = e.get("versions")
     if not isinstance(vs, dict) or not vs:
         errs.append(f"{base}: 'versions' must be an object with at least one version")
@@ -101,11 +105,11 @@ def check_network(path, e):
             except ValueError as ex:
                 errs.append(f"{base}: version {v}: ylib.json at tag {tag} is not valid JSON ({ex})")
                 continue
-            errs += [f"{base}: version {v}: {x}" for x in check_manifest(m, e["name"], e["kind"], v, d["abi"])]
+            errs += [f"{base}: version {v}: {x}" for x in check_manifest(m, e["name"], e["kind"], v, d["abi"], e.get("modules"))]
     return errs
 
 
-def check_manifest(m, index_name, kind, version, abis):
+def check_manifest(m, index_name, kind, version, abis, modules=None):
     """What a ylib.json must say (the same check yenv submit runs)."""
     errs = []
     if not isinstance(m, dict):
@@ -122,6 +126,13 @@ def check_manifest(m, index_name, kind, version, abis):
             errs.append(f"ylib.json 'abi' is {m.get('abi')!r}, not in the entry's list {abis}")
     if not (isinstance(m.get("entry"), str) and m["entry"]) and not (isinstance(m.get("modules"), list) and m["modules"]):
         errs.append("ylib.json needs 'entry' (the library file) or a 'modules' list")
+    if modules:
+        have = {x.get("module") for x in m.get("modules", []) if isinstance(x, dict)} if isinstance(m.get("modules"), list) else set()
+        if isinstance(m.get("module"), str):
+            have.add(m["module"])
+        for x in modules:
+            if x not in have:
+                errs.append(f"ylib.json does not describe the module {x!r} the entry lists")
     if not isinstance(m.get("dependencies", {}), dict):
         errs.append("ylib.json 'dependencies' must be an object")
     return errs

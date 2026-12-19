@@ -27,6 +27,7 @@ The index is only data: one file per library in `libs/`, no code of the librarie
 | `description` | one line, at most 200 characters |
 | `repo` | public `https://` git URL |
 | `kind` | `cpp` (built with the library kit, `liby-<name>.so`) or `ymm` (a pure y-- library, `.ymm` files) |
+| `modules` | optional: the module names the library provides (`["Http", "Socket"]`), when they are not the library name in another case. `yenv` uses it to find the library for an `import Http` in a project; the check requires `ylib.json` to describe each one |
 | `versions` | version `x.y.z` to `tag`, `commit` (the full sha the tag points at) and `abi`: the ABI versions of ymm it works with (`include/ylang/abi.hpp`, `YLANG_ABI_VERSION`; for a `ymm` library the ABI does not matter, list `[1]`) |
 
 The repository must have `ylib.json` in its root at that tag. It is the library manifest:
