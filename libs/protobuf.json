@@ -1,0 +1,15 @@
+{
+  "name": "protobuf",
+  "description": "Protocol Buffers without generated code: pools of .proto definitions and dynamic messages.",
+  "repo": "https://github.com/phdgamer0/y-lib-protobuf",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "bab7e246d74c6e832d5d7251389817f0a7217663",
+      "abi": [
+        5
+      ]
+    }
+  }
+}
