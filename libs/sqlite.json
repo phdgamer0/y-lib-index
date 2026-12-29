@@ -1,0 +1,15 @@
+{
+  "name": "sqlite",
+  "description": "SQLite databases: Database, Statement and Transaction objects.",
+  "repo": "https://github.com/phdgamer0/y-lib-sqlite",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "5bc9f049e1a0311db30928798c29af93b8c9685a",
+      "abi": [
+        5
+      ]
+    }
+  }
+}

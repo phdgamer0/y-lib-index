@@ -1,0 +1,15 @@
+{
+  "name": "toml",
+  "description": "TOML documents on toml++: parse, typed reads, edits, writing.",
+  "repo": "https://github.com/phdgamer0/y-lib-toml",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "904d6d88de879e2b6e199d871bc30c0f9321347b",
+      "abi": [
+        5
+      ]
+    }
+  }
+}

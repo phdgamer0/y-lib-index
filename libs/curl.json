@@ -1,0 +1,15 @@
+{
+  "name": "curl",
+  "description": "libcurl for y--: HTTP and HTTPS sessions with safe defaults, responses, downloads, uploads.",
+  "repo": "https://github.com/phdgamer0/y-lib-curl",
+  "kind": "cpp",
+  "versions": {
+    "0.1.0": {
+      "tag": "v0.1.0",
+      "commit": "768ce4ea2b2e2595b7484996fd75ae2062e4d5c5",
+      "abi": [
+        5
+      ]
+    }
+  }
+}
