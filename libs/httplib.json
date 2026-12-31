@@ -39,6 +39,13 @@
       "abi": [
         5
       ]
+    },
+    "0.3.3": {
+      "tag": "v0.3.3",
+      "commit": "2ccaa22fc577cd484ffafa24aafe6f6a92ecfdb9",
+      "abi": [
+        5
+      ]
     }
   },
   "modules": [
